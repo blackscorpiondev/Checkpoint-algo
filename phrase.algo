@@ -1,0 +1,38 @@
+ALGORITHM analyse_sentence
+VAR
+    ch : CHAR
+    letter_count : INTEGER := 0
+    word_count : INTEGER := 1        // on commence à 1 mot car la phrase ne débute pas par un espace
+    vowel_count : INTEGER := 0
+
+BEGIN
+    WRITE("Enter a sentence ending with a period: ")
+    READ(ch)
+
+    WHILE (ch <> '.') DO
+
+        // compter uniquement les lettres (ignorer les espaces)
+        IF ( (ch >= 'A' AND ch <= 'Z') OR (ch >= 'a' AND ch <= 'z') ) THEN
+            letter_count := letter_count + 1
+        END_IF
+
+        // vérifier si c’est une voyelle
+        IF (ch = 'a' OR ch = 'e' OR ch = 'i' OR ch = 'o' OR ch = 'u' OR ch = 'y' OR
+            ch = 'A' OR ch = 'E' OR ch = 'I' OR ch = 'O' OR ch = 'U' OR ch = 'Y') THEN
+            vowel_count := vowel_count + 1
+        END_IF
+
+        // vérifier si c’est un espace (donc fin d’un mot)
+        IF (ch = ' ') THEN
+            word_count := word_count + 1
+        END_IF
+
+        // lire le caractère suivant
+        READ(ch)
+    END_WHILE
+
+    // affichage des résultats
+    WRITE("Number of letters: ", letter_count)
+    WRITE("Number of words: ", word_count)
+    WRITE("Number of vowels: ", vowel_count)
+END
